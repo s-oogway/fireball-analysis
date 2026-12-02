@@ -1,34 +1,29 @@
-# Validation evidence
+# Checks
 
-Build date: December 1, 2026 (America/Los_Angeles). Python 3.12. Exact direct package versions are pinned in requirements.txt. The build environment is a project-local virtual environment; notebook kernels used the available Python 3.12 installation. No global packages were changed.
+Python 3.12. Tested package versions are in requirements.txt. The project uses a local virtual environment; no global packages were changed.
 
-## Notebooks and data
+## Data and analysis
 
-Both notebooks were executed from the project root with nbclient, in order, with no error outputs. The raw-file SHA-256 is checked during cleaning. Both primary and supplemental snapshots have 914 records and API version 1.2. The cleaned CSV has 914 rows; no rows were removed. The primary raw response is preserved unchanged.
+Both notebooks ran successfully. The saved source hashes match. There are 914 raw and cleaned records, with no rows removed. The map uses 789 records and the altitude-energy test uses 571.
 
-Results: 789 located reports, 571 altitude-energy pairs, median energy 0.20 kt (0.048–441 kt), median altitude 35.2 km (14.0–74.3 km), Spearman rho=-0.11601864800541133, two-sided p=0.005509328610123411. Sensitivity omitting the maximum-energy event: n=570, rho=-0.11196768892572469, p=0.007456398882264026.
+`python tests/check_outputs.py` checks the hashes, counts, annual totals, saved correlation, six figures, executed notebook outputs, and the report's 5-10 page limit. The correlation is recalculated from the CSV for comparison.
 
-## Dashboard checks
+The main result is rho=-0.11601864800541133, p=0.005509328610123411. Without the maximum-energy event: n=570, rho=-0.11196768892572469, p=0.007456398882264026. These values did not change during the writing and formatting edits.
 
-`python tests/check_dashboard.py .` uses Streamlit AppTest to verify:
+## Dashboard
 
-- full-range counters 914/789/125 and 914 table rows;
-- year-range filtering (2010–2015);
-- consistent matching/map/missing counters;
-- inclusive energy selection at exactly 441 kt;
-- an empty result when that energy is combined with year 2000;
-- the explicit empty-result message.
+`python tests/check_dashboard.py .` checks the full-range counts (914/789/125), year filtering, exact energy filtering at 441 kt, matching/map count totals, and the empty-result message.
 
-The local Streamlit server was also opened in a browser. The world map, point colors, kt colorbar, counters, yearly chart, filters, and event table rendered. `reports/dashboard_preview.jpg` records the map view. The bundled TopoJSON was served locally with static serving enabled. Browser inspection verifies the rendered interface; AppTest checks the filtering logic. Hover content is explicitly configured in app.py; automated tests do not simulate every hover.
+The dashboard was also opened in a browser during the first build. The map, counts, table, filters, and energy scale rendered. The map outline is served locally. Hover text is set in app.py; the automated check does not test every hover.
 
-A table dependency mismatch was found during verification and fixed by pinning PyArrow 19.0.1 with NumPy 1.26.4. Subsequent AppTest checks passed.
+PyArrow was pinned to 19.0.1 to work with NumPy 1.26.4.
 
-## Figures, accessibility, and report
+## Report and figures
 
-All six PNGs were generated from the saved CSV. Normal and deuteranomaly contact sheets were visually inspected. colorspacious simulated the 256-color Cividis ramp under protanomaly, deuteranomaly, and tritanomaly at severity 100; adjacent luminance steps were non-decreasing in all three. See accessibility_check.json for the numerical diagnostic and its limitations.
+The report was rebuilt after the simpler writing and formatting changes. Its pages were rendered and inspected for readable text, tables, and figures. It uses basic black text and ruled tables. All six charts remain included. The normal and simulated-color chart sheets were inspected in the first build; chart data and PNGs were not changed in this edit.
 
-The final report was regenerated as an eight-page PDF, rendered with Poppler, and visually inspected for page flow, readable figures/tables, clipping, and page numbering. The editable HTML contains the same sections. The timed presentation outline covers eight slides in 6:30 plus 1:30 for questions.
+The eight-slide outline has brief notes, with 6:30 for speaking and 1:30 for questions.
 
-## Remaining human requirement
+## Remaining
 
-Real peer feedback, a revision made from it, and rehearsal remain pending. No software test or AI review substitutes for the required human feedback. Canvas submission is not performed by these checks.
+Peer feedback and a change made from it are still needed. The formatting edits and software checks do not meet that requirement. Nothing has been submitted to Canvas.
