@@ -1,0 +1,85 @@
+{
+  "rows": 914,
+  "columns": 9,
+  "fields": [
+    "date",
+    "energy",
+    "impact-e",
+    "lat",
+    "lat-dir",
+    "lon",
+    "lon-dir",
+    "alt",
+    "vel"
+  ],
+  "raw_dtypes": {
+    "date": "object",
+    "energy": "object",
+    "impact-e": "object",
+    "lat": "object",
+    "lat-dir": "object",
+    "lon": "object",
+    "lon-dir": "object",
+    "alt": "object",
+    "vel": "object"
+  },
+  "non_null_python_types": {
+    "date": [
+      "str"
+    ],
+    "energy": [
+      "str"
+    ],
+    "impact-e": [
+      "str"
+    ],
+    "lat": [
+      "str"
+    ],
+    "lat-dir": [
+      "str"
+    ],
+    "lon": [
+      "str"
+    ],
+    "lon-dir": [
+      "str"
+    ],
+    "alt": [
+      "str"
+    ],
+    "vel": [
+      "str"
+    ]
+  },
+  "missing_by_raw_column": {
+    "date": 0,
+    "energy": 0,
+    "impact-e": 0,
+    "lat": 125,
+    "lat-dir": 125,
+    "lon": 125,
+    "lon-dir": 125,
+    "alt": 343,
+    "vel": 566
+  },
+  "exact_duplicate_rows": 0,
+  "duplicate_dates": 0,
+  "partial_location_rows": 0,
+  "velocity_source": "Legacy vel field present in primary snapshot; API documentation discrepancy.",
+  "nonpositive_radiated_energy_1e10_j": 0,
+  "nonpositive_impact_energy_kt": 0,
+  "cleaned_rows": 914,
+  "rows_removed": 0,
+  "missing_by_clean_column": {
+    "date_utc": 0,
+    "year": 0,
+    "radiated_energy_1e10_j": 0,
+    "impact_energy_kt": 0,
+    "altitude_km": 343,
+    "latitude_deg": 125,
+    "longitude_deg": 125,
+    "reported_velocity_km_s": 566,
+    "has_location": 0
+  }
+}
