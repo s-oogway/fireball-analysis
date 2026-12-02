@@ -1,0 +1,101 @@
+BRIGHT FIREBALLS AROUND THE WORLD
+CS-133 final presentation | s-oogway (solo)
+Eight slides | 6:30 speaking + 1:30 questions = 8:00 total
+
+Build slides from these bullets; use the full-resolution PNG figures rather than screenshots of notebook code. Keep source, units, and sample sizes readable. The report and notebooks contain the detail. No live coding is needed. Do not claim peer feedback until a real review and revision have occurred.
+
+SLIDE 1 — What can bright fireball reports tell us? (0:00–0:35)
+On slide:
+• NASA/JPL CNEOS, 2000–2025; 914 reports
+• Where were events reported?
+• How does energy vary, including over time?
+• Is energy related to altitude at peak brightness?
+Visual: project title with a small world-map preview (04_world_map.png).
+Speaker notes:
+“This project looks at bright fireballs reported by NASA and JPL. I wanted to see where they were reported, how their estimated energy varies, and whether higher-energy events reach peak brightness at a different altitude. The important word is reported. These 914 records are not a complete list of every meteor entering the atmosphere.”
+
+SLIDE 2 — Prepare the data without hiding gaps (0:35–1:20)
+On slide:
+• Original JSON saved unchanged; download time and SHA-256 recorded
+• Parse UTC dates and numeric strings; sign S/W coordinates
+• No duplicates, invalid coordinate ranges, or non-positive energies found
+• No imputation; all 914 rows retained
+Visual: 05_missing_measurements.png (13.7% location, 37.5% altitude, 61.9% legacy velocity).
+Speaker notes:
+“The cleaning notebook converts source strings into useful types and converts directions into signed coordinates. I checked duplicates, coordinate ranges, and energy values. None of these checks required deleting a row. I left missing measurements blank. This chart shows why that matters: the map cannot use 125 reports, and the altitude analysis cannot use 343. The response includes an old velocity field that current docs omit, so I documented that discrepancy and only use it to show availability.”
+
+SLIDE 3 — Energy has a long upper tail (1:20–2:15)
+On slide:
+• Median estimated energy: 0.20 kt
+• Range: 0.048–441 kt; n=914
+• Keep large events; use a log axis and log-spaced bins
+Visual: 02_energy_histogram.png.
+Speaker notes:
+“The energy distribution is very uneven. The median is 0.20 kilotons of TNT equivalent, but the largest estimate is 441 kilotons, recorded on February 15, 2013. I kept that event because a large value is not automatically an error. A linear axis would squeeze most records together. Here, equal steps along the axis mean multiplying energy, and bars count records within log-spaced ranges. The median gives a better picture of a typical report than an average pulled upward by extreme events.”
+
+SLIDE 4 — Counts and typical energy vary by year (2:15–3:05)
+On slide:
+• Recorded yearly counts: 22–45
+• Annual energy medians: 0.13–0.35 kt
+• Changes in reports do not establish changes in true incidence
+Visual: 01_yearly_counts.png and 06_energy_over_time.png side by side, crop only blank margins if needed.
+Speaker notes:
+“The yearly count chart ranges from 22 to 45 reports. The other chart shows the annual median energy and the middle 50 percent. That shaded band is not a confidence interval. The year with the largest event does not have the largest median. These plots answer different questions: how many reports are in the database, and what their typical energy looks like. Sensor coverage and reporting may change over time, so neither chart alone proves a physical trend.”
+
+SLIDE 5 — Reported locations span land and ocean (3:05–3:50)
+On slide:
+• 789 mapped reports; 125 missing locations
+• Equal-sized points; color shows energy on a log scale
+• A coverage map, not a future-risk map
+Visual: 04_world_map.png.
+Speaker notes:
+“The map shows reported peak-brightness positions over land and ocean. Points have equal size, while color represents energy. I used Cividis, checked color-vision simulations, and included a numeric color scale. The blank areas are not evidence of safety. Missing locations, overlapping points, projection distortion, and unknown observation coverage limit geographic comparisons. I therefore do not rank regions by impact risk.”
+
+SLIDE 6 — A weak altitude–energy association (3:50–4:45)
+On slide:
+• Spearman correlation; two-sided test
+• n=571, rho=-0.116, p=0.00551
+• Weak negative association; selection and measurement limits
+Visual: 03_altitude_energy.png.
+Speaker notes:
+“I chose Spearman because energy is skewed and I wanted to test a monotonic relationship using ranks. Among 571 complete pairs, rho is minus 0.116 and the p-value is about 0.0055. That gives evidence against zero rank association under the test assumptions, but the effect is weak. It does not mean that energy determines altitude. Removing the largest event gives a similar rho of minus 0.112. Missing altitude could still select a different group of events, and neither test models all physical factors or measurement uncertainty.”
+
+SLIDE 7 — How the dashboard works (4:45–5:40)
+On slide:
+• Saved CSV → inclusive year/energy filters → map, counts, table
+• Map hover: date, kt, altitude / “Not reported”
+• Matching count = mapped count + missing-location count
+• Jupyter/pandas/SciPy/Matplotlib + Streamlit/Plotly
+Visual: dashboard screenshot if captured, otherwise a simple three-step diagram and world-map figure. Show the app briefly only if already running.
+Speaker notes:
+“The implementation has two notebooks and a Streamlit app. One notebook audits and cleans the saved data; the next runs the statistics and writes the figures. The app loads the CSV locally, so it does not depend on a live NASA request. Both filters apply to all views. Hover provides exact date, energy, and altitude, and the counters explain missing map points. The table keeps unlocated records visible. Real peer feedback is still pending in this draft; the review form is ready, and a documented revision must be added after someone tries it.”
+
+SLIDE 8 — Conclusions and responsible interpretation (5:40–6:30)
+On slide:
+• Worldwide reports; strongly skewed energy
+• Weak negative altitude association in complete cases
+• Incomplete coverage and missingness limit inference
+• Energy is estimated from radiated energy; no independent discovery there
+• No forecasting or observing-time advice
+Footer: NASA/JPL CNEOS + github.com/s-oogway/fireball-analysis.
+Speaker notes:
+“My main conclusions are that reports occur worldwide, energy is strongly skewed, and the altitude relationship is weak even though it is statistically detectable. The limits matter as much as the patterns. The database is incomplete, altitude is missing for many events, and impact energy is calculated from radiated energy. That means I cannot claim their relationship as a new discovery. This is an exploratory visualization project, not a prediction system. The repository includes the raw snapshot, cleaning decisions, exact results, and dashboard code so the work can be checked.”
+
+QUESTIONS (6:30–8:00)
+Why Spearman rather than Pearson?
+Ranks are suitable for skewed energy and a monotonic exploratory question. Spearman still has independence and selection limitations.
+
+Does p<0.05 mean the relationship is strong?
+No. Rho=-0.116 is weak. The p-value concerns evidence against zero rank association under assumptions, not effect size or causation.
+
+Why not replace missing altitude or coordinates?
+The source does not support defensible guesses. Imputation could create misleading map points or change the correlation.
+
+Why no machine learning?
+It is outside this project's scope. The questions are descriptive and inferential, and the reporting database is unsuitable for unsupported future-impact predictions.
+
+Why the extra sixth chart?
+Yearly counts do not answer how energy itself varies over time. Annual energy medians and IQR address that directly.
+
+REHEARSAL CHECK
+Practice a 6:30 run, leaving 1:30 for Q&A. Keep a copy of the PNGs and report available if the dashboard does not open. Confirm the instructor's agreed Dec 2 presentation/make-up window and arrive with the app already running. Check every spoken number against reports/results.json. Update slide 7 truthfully once real peer feedback and a revision exist.
