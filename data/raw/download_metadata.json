@@ -1,0 +1,26 @@
+{
+  "downloaded_at_utc": "2026-12-02T05:56:21.565752+00:00",
+  "source": "NASA/JPL CNEOS Fireball and Bolide Reports",
+  "url": "https://ssd-api.jpl.nasa.gov/fireball.api?date-min=2000-01-01&date-max=2025-12-31&sort=date",
+  "requested_period": "2000-01-01 through 2025-12-31",
+  "files": {
+    "fireballs.json": {
+      "url": "https://ssd-api.jpl.nasa.gov/fireball.api?date-min=2000-01-01&date-max=2025-12-31&sort=date",
+      "sha256": "989d1c31f6523f85809a5db3512e7061801b5150adc904de14e4e7ac5eabc364",
+      "records": 914,
+      "signature": {
+        "source": "NASA/JPL Fireball Data API",
+        "version": "1.2"
+      }
+    },
+    "fireballs_velocity.json": {
+      "url": "https://ssd-api.jpl.nasa.gov/fireball.api?date-min=2000-01-01&date-max=2025-12-31&sort=date&vel-comp=true",
+      "sha256": "ba53cf2216da59379210ca95c264fbafebbece684d8395f97708e209f89f174c",
+      "records": 914,
+      "signature": {
+        "version": "1.2",
+        "source": "NASA/JPL Fireball Data API"
+      }
+    }
+  }
+}

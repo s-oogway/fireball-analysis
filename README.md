@@ -1,53 +1,62 @@
 # Bright Fireballs Around the World
 
-## Authors
+CS 133 final project. s-oogway, working solo.
 
-- Author #1: s-oogway
-- Author #2: Unassigned; partner arrangements are pending.
+NASA/JPL CNEOS fireball reports from 2000-2025. There are 914 records. The project looks at reported locations, estimated energy over time, and the relationship between energy and altitude at peak brightness.
 
-## Project Description
+## Run
 
-This project will explore where bright fireballs have been reported and how their estimated energy varies. It will use NASA's CNEOS fireball records from 2000 through 2025. The analysis will compare reported events over time and examine whether higher-energy events tend to reach peak brightness at different altitudes. Five charts and an interactive map will help users explore the data by year and energy range. The final report will discuss missing measurements and explain why reported events do not represent every meteor entering Earth's atmosphere.
+Python 3.12:
 
-## Project Outline/Plan
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m jupyter lab
+```
 
-1. Download the records and document the columns, units, and missing values.
-2. Clean the data and save a separate CSV with a record of the changes.
-3. Summarize the data and run one statistical test.
-4. Make at least five static charts and explain the chart choices.
-5. Build an interactive dashboard and revise it after peer feedback.
-6. Write the final report and prepare the presentation.
+Run the notebooks in order. Then, from this folder:
 
-### Interface Plan
+```bash
+python -m streamlit run app.py
+```
 
-Use Jupyter notebooks for data cleaning and analysis. Build a small Streamlit dashboard with a Plotly world map, a yearly count chart, and a table of filtered events. Users will select a year range and estimated energy range, then hover over a map point to see its date, energy, and reported altitude. Show how many matching records have no location and therefore cannot appear on the map. Load a saved CSV so the dashboard does not depend on live API requests.
+On a Mac, `run_dashboard.command` also sets up the environment and starts the app. The dashboard uses the saved CSV and map files, so it does not need a live NASA request.
 
-### Data Collection and Storage Plan (Author #1)
+## Files
 
-Download the data once from the [NASA/JPL CNEOS Fireball API](https://ssd-api.jpl.nasa.gov/fireball.api?date-min=2000-01-01&date-max=2025-12-31&sort=date). Save the original response as `data/raw/fireballs.json`, record the download date and API version, and export the cleaned table to `data/processed/fireballs.csv`. The initial download returned 914 records, although NASA may add or revise historical records later.
+- `notebooks/01_download_and_clean.ipynb`: download, quality checks, cleaning, CSV export.
+- `notebooks/02_analysis_and_figures.ipynb`: statistics and six charts.
+- `app.py`: Streamlit dashboard with year and energy filters.
+- `reports/final_report_draft.pdf`: report. The HTML copy is in the same folder.
+- `reports/presentation_outline.txt`: eight slides and speaking notes.
+- `reports/figures/`: chart PNGs.
+- `data/raw/`: original responses and download details. Kept unchanged.
+- `data/processed/`: cleaned CSV, audit, and annual summaries.
+- `docs/`: dictionary, chart notes, testing, and peer-feedback form.
+- `src/`: reusable analysis and report code.
 
-Use the [API documentation](https://ssd-api.jpl.nasa.gov/doc/fireball.html) to record each column's meaning and units. Convert dates and numeric strings to their appropriate types, and convert latitude and longitude directions into signed coordinates. Check missing values, duplicate records, coordinate ranges, and nonpositive energy values. Review suspicious records before changing anything, and explain each cleaning decision in the notebook.
+## Results
 
-Keep missing locations and altitudes as missing rather than guessing them. Only exclude a record from a chart or test when a required measurement is unavailable, and report the number used. Keep the raw file unchanged. Credit NASA/JPL CNEOS as the data source; the MIT license in this repository applies to our code.
+789 reports have locations. Median energy is 0.20 kt, with a range of 0.048-441 kt. The altitude-energy Spearman test uses 571 records: rho = -0.116, p = 0.00551. This is a weak negative association. Reporting gaps and missing data limit what it means.
 
-### Data Analysis and Visualization Plan (Author #2)
+The dataset is incomplete. Counts do not show true event rates, and the map is not a risk forecast. Impact energy is estimated from radiated energy. No machine learning is used.
 
-This is a proposed plan for an unassigned partner to review and update.
+## Checks
 
-Use pandas to calculate event counts and summarize estimated impact energy and reported altitude. Report medians and ranges because a few very large events may distort averages. Use SciPy's Spearman correlation test to examine the relationship between altitude at peak brightness and estimated impact energy among records containing both measurements. Report the sample size, correlation coefficient, p-value, and limitations without assuming a significant relationship will be found.
+```bash
+python tests/check_outputs.py
+python tests/check_dashboard.py .
+```
 
-Create these five static charts with Matplotlib and Seaborn:
+To rebuild the report, run `python src/build_report.py`. The color checks are in `src/check_accessibility.py`.
 
-- A line chart of the number of reported events each year.
-- A histogram of estimated impact energy using a logarithmic energy axis.
-- A scatter plot of reported altitude against estimated impact energy.
-- A world scatter map of events with known coordinates, colored by energy.
-- A bar chart showing the percentage of records missing location, altitude, or velocity.
+## Still to do
 
-Use clear titles, units, and a colorblind-friendly palette, and explain why each chart fits its question. Build interactive versions of the map and yearly count chart with Plotly. Ask a peer to try the filters, record their feedback, and make at least one useful revision.
+Get peer feedback and make one change based on it. The feedback form is blank because no review has happened yet. Then update the report, rehearse, and submit the GitHub link with the contribution statement on Canvas.
 
-Discuss incomplete reporting, missing measurements, extreme events, and the limits of comparing recorded counts across years. Estimated impact energy is calculated from radiated energy, so their relationship should not be presented as an independent discovery. This project will describe the available reports rather than predict future impacts or recommend meteor-watching times. Machine learning is outside the planned scope.
+## Sources
 
-## Data Source
+[NASA/JPL CNEOS](https://cneos.jpl.nasa.gov/fireballs/) | [API query](https://ssd-api.jpl.nasa.gov/fireball.api?date-min=2000-01-01&date-max=2025-12-31&sort=date) | [API documentation](https://ssd-api.jpl.nasa.gov/doc/fireball.html)
 
-[NASA/JPL CNEOS Fireball and Bolide Reports](https://cneos.jpl.nasa.gov/fireballs/)
+The response still contains `vel`, although current docs omit it. The dictionary explains how that field is handled. Natural Earth land outlines are [public domain](https://www.naturalearthdata.com/about/terms-of-use/); a Plotly map outline is also bundled. The MIT license covers the project code, with attribution kept for source data and map files.

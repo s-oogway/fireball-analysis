@@ -1,0 +1,63 @@
+{
+  "rows": 914,
+  "located_n": 789,
+  "spearman": {
+    "n": 571,
+    "rho": -0.11601864800541133,
+    "p_value": 0.005509328610123411,
+    "alternative": "two-sided",
+    "method": "SciPy asymptotic Spearman test with average ranks for ties"
+  },
+  "sensitivity_without_max": {
+    "n": 570,
+    "rho": -0.11196768892572469,
+    "p_value": 0.007456398882264026
+  },
+  "descriptive": {
+    "impact_energy_kt": {
+      "n": 914,
+      "missing": 0,
+      "median": 0.2,
+      "min": 0.048,
+      "max": 441.0,
+      "q1": 0.11,
+      "q3": 0.41
+    },
+    "altitude_km": {
+      "n": 571,
+      "missing": 343,
+      "median": 35.2,
+      "min": 14.0,
+      "max": 74.3,
+      "q1": 29.6,
+      "q3": 40.7
+    },
+    "reported_velocity_km_s": {
+      "n": 348,
+      "missing": 566,
+      "median": 17.2,
+      "min": 9.8,
+      "max": 49.0,
+      "q1": 14.4,
+      "q3": 20.924999999999997
+    }
+  },
+  "missing_counts": {
+    "Location": 125,
+    "Altitude": 343,
+    "Velocity": 566
+  },
+  "largest_event": {
+    "date_utc": "2013-02-15 03:20:26+00:00",
+    "year": "2013",
+    "radiated_energy_1e10_j": "37500.0",
+    "impact_energy_kt": "441.0",
+    "altitude_km": "23.3",
+    "latitude_deg": "54.8",
+    "longitude_deg": "61.1",
+    "reported_velocity_km_s": "18.6",
+    "has_location": "True"
+  },
+  "annual_count_min": 22,
+  "annual_count_max": 45
+}

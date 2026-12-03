@@ -1,0 +1,28 @@
+{
+  "protanomaly": {
+    "severity": 100,
+    "endpoint_luminance": [
+      0.020620499512689593,
+      0.7478716471484249
+    ],
+    "fraction_adjacent_luminance_non_decreasing": 1.0
+  },
+  "deuteranomaly": {
+    "severity": 100,
+    "endpoint_luminance": [
+      0.015773484298148285,
+      0.8043533238221192
+    ],
+    "fraction_adjacent_luminance_non_decreasing": 1.0
+  },
+  "tritanomaly": {
+    "severity": 100,
+    "endpoint_luminance": [
+      0.021349841414828215,
+      0.7391828859158015
+    ],
+    "fraction_adjacent_luminance_non_decreasing": 1.0
+  },
+  "method": "colorspacious Machado et al. simulation, severity 100; clipping into sRGB; inspect actual charts too.",
+  "limitations": "Simulation is not a guarantee for all viewers. Labels, point position, line/marker shape, and table provide alternatives to color."
+}

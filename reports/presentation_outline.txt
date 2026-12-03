@@ -1,0 +1,73 @@
+Bright Fireballs Around the World
+s-oogway - CS 133
+
+8 slides. Aim for 6:30 talking, then 1:30 for questions.
+Use the chart PNGs. These are talking points, not a script.
+
+1. Project (0:00-0:35)
+- NASA/JPL CNEOS, 2000-2025. 914 reports.
+- Where were they reported?
+- How does energy vary, including over time?
+- Is energy related to altitude at peak brightness?
+Say what a fireball is and that these are reported bright events, not all meteors.
+
+2. Data and cleaning (0:35-1:20)
+Picture: 05_missing_measurements.png
+- Kept the original JSON and saved a cleaned CSV.
+- Converted dates and numbers; made south/west coordinates negative.
+- Checked duplicates, coordinate ranges, and non-positive energy. No rows removed.
+- Left missing values blank.
+Mention: 125 missing locations, 343 missing altitudes, 566 missing velocities. The velocity column has a mismatch with current API docs, noted in the dictionary.
+
+3. Energy distribution (1:20-2:15)
+Picture: 02_energy_histogram.png
+- Median: 0.20 kt. Range: 0.048-441 kt. n=914.
+- Most estimates are small; a few are much larger.
+- Log axis and log-spaced bins make the range easier to see.
+Explain kt as kilotons of TNT equivalent. The biggest event was on Feb 15, 2013. It stays in the data. The bars are counts per log bin, not density per kt.
+
+4. Changes by year (2:15-3:05)
+Pictures: 01_yearly_counts.png and 06_energy_over_time.png
+- 22-45 reports per year.
+- Annual median energy: 0.13-0.35 kt.
+- Shaded band = middle 50%, not a confidence interval.
+The 2013 median is 0.21 kt despite having the largest event. Counts and typical energy answer different questions. Reporting changes could affect both charts.
+
+5. Locations (3:05-3:50)
+Picture: 04_world_map.png
+- 789 mapped reports; 125 have no location.
+- Reports occur over land and ocean.
+- Equal-sized dots, color = energy on a log scale.
+Mention Cividis and the color-vision check. Missing locations, overlapping dots, projection distortion, and uneven reporting limit comparisons. A blank area is not evidence of safety.
+
+6. Altitude and energy (3:50-4:45)
+Picture: 03_altitude_energy.png
+- Two-sided Spearman test, 571 complete records.
+- rho = -0.116; p = 0.00551.
+- Weak negative association.
+Spearman uses ranks and suits the skewed energy data. The p-value is small, but the relationship is weak. Without the largest event, rho is -0.112. Missing altitude and measurement uncertainty limit the result. No causal claim.
+
+7. Dashboard and code (4:45-5:40)
+Picture: dashboard_preview.jpg, or show the app if it is already running.
+- Notebook 01 cleans; notebook 02 analyzes and makes charts.
+- pandas, SciPy, Matplotlib; Streamlit and Plotly for the app.
+- Saved CSV -> year/energy filters -> map, annual counts, table.
+- Hover shows date, energy, and altitude.
+At full range: 914 matching, 789 mapped, 125 without location. The table keeps unlocated events. No live NASA request is needed. Peer feedback is still pending; update this point after a real review and revision.
+
+8. Conclusion and limits (5:40-6:30)
+- Worldwide reports and a wide energy range.
+- Weak negative altitude-energy relationship in complete cases.
+- Missing values and incomplete coverage matter.
+- Impact energy is calculated from radiated energy.
+Do not call their relationship a new discovery. No prediction of future impacts or advice on when to watch meteors.
+Source: NASA/JPL CNEOS
+Repo: https://github.com/s-oogway/fireball-analysis
+
+Questions (6:30-8:00)
+Why Spearman? Ranks work for a monotonic comparison with skewed energy.
+Does a small p-value mean a strong relationship? No; rho is close to zero.
+Why no imputation? No basis for guessing locations or altitudes.
+Why a sixth chart? Counts alone do not show energy over time.
+
+Practice once with a timer. Keep the figures and report available as backup.
